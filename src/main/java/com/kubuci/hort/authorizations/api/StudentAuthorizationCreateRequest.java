@@ -1,7 +1,7 @@
 package com.kubuci.hort.authorizations.api;
 
-import java.time.OffsetDateTime;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
@@ -36,7 +36,8 @@ public record StudentAuthorizationCreateRequest(
 		if (kind == StudentAuthorizationKind.PICKUP_RIGHT) {
 			return collector != null && rules.isEmpty();
 		}
-		if (kind != StudentAuthorizationKind.SELF_DISMISSAL || collector != null) return false;
+		if (kind != StudentAuthorizationKind.SELF_DISMISSAL || collector != null)
+			return false;
 		return duration == PermissionType.DAILY
 			? allowedFromTime != null && rules.isEmpty()
 			: duration == PermissionType.PERMANENT && allowedFromTime == null && !rules.isEmpty();
@@ -45,7 +46,8 @@ public record StudentAuthorizationCreateRequest(
 	@JsonIgnore
 	@AssertTrue(message = "weekly rule weekdays must be unique and limited to Monday through Friday")
 	public boolean isWeeklyRulesValid() {
-		if (weeklyRules == null) return true;
+		if (weeklyRules == null)
+			return true;
 		var weekdays = new HashSet<>();
 		return weeklyRules.stream().allMatch(rule -> rule != null
 			&& rule.dayOfWeek() != null

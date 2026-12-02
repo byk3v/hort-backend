@@ -23,8 +23,7 @@ public class TenantContext {
 
 		try {
 			return UUID.fromString(rawHortId);
-		}
-		catch (IllegalArgumentException exception) {
+		} catch (IllegalArgumentException exception) {
 			throw new AccessDeniedException("Invalid hort_id claim", exception);
 		}
 	}

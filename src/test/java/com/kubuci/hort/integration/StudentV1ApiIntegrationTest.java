@@ -30,17 +30,13 @@ class StudentV1ApiIntegrationTest extends PostgresIntegrationTest {
 	private static final String HORT_2_STUDENT = "22222222-cccc-cccc-cccc-ccccccccccc1";
 	private static final String HORT_2_COLLECTOR = "22222222-dddd-dddd-dddd-ddddddddddd1";
 
-	@Autowired
-	private MockMvc mockMvc;
+	@Autowired private MockMvc mockMvc;
 
-	@Autowired
-	private ObjectMapper objectMapper;
+	@Autowired private ObjectMapper objectMapper;
 
-	@Autowired
-	private JdbcTemplate jdbcTemplate;
+	@Autowired private JdbcTemplate jdbcTemplate;
 
-	@Autowired
-	private TransactionTemplate transactionTemplate;
+	@Autowired private TransactionTemplate transactionTemplate;
 
 	@Test
 	void returnsATenantScopedPageForAssistant() throws Exception {
@@ -193,7 +189,8 @@ class StudentV1ApiIntegrationTest extends PostgresIntegrationTest {
 			    {"source":"EXISTING","existingCollectorId":"%s","permissionType":"PERMANENT","mainCollector":true}
 			  ]
 			}
-			""".formatted(firstName, HORT_1_GROUP, HORT_1_COLLECTOR);
+			"""
+			.formatted(firstName, HORT_1_GROUP, HORT_1_COLLECTOR);
 	}
 
 	private String newThenCrossTenantCollectorRequest() {
@@ -206,7 +203,8 @@ class StudentV1ApiIntegrationTest extends PostgresIntegrationTest {
 			    {"source":"EXISTING","existingCollectorId":"%s","permissionType":"PERMANENT","mainCollector":false}
 			  ]
 			}
-			""".formatted(HORT_1_GROUP, HORT_2_COLLECTOR);
+			"""
+			.formatted(HORT_1_GROUP, HORT_2_COLLECTOR);
 	}
 
 	private void cleanupCreatedAggregate(UUID studentId, UUID newCollectorId) {

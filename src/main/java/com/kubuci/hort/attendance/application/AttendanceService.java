@@ -81,8 +81,7 @@ public class AttendanceService {
 		session.setCheckInComment(request.comment());
 		try {
 			return sessionDto(attendanceRepository.saveAndFlush(session));
-		}
-		catch (DataIntegrityViolationException exception) {
+		} catch (DataIntegrityViolationException exception) {
 			throw conflict("attendance_already_checked_in", "Student already has an attendance session today.");
 		}
 	}
@@ -178,7 +177,8 @@ public class AttendanceService {
 
 	private boolean isActive(SelfDismissal dismissal, OffsetDateTime at, LocalTime localTime) {
 		if (dismissal.getStatus() != PermissionStatus.ACTIVE || at.isBefore(dismissal.getValidFrom())
-			|| (dismissal.getValidUntil() != null && at.isAfter(dismissal.getValidUntil()))) return false;
+			|| (dismissal.getValidUntil() != null && at.isAfter(dismissal.getValidUntil())))
+			return false;
 		var rules = weeklyRuleRepository.findBySelfDismissal_Id(dismissal.getId());
 		if (rules.isEmpty()) {
 			return dismissal.getAllowedFromTime() != null && !localTime.isBefore(dismissal.getAllowedFromTime());
@@ -189,9 +189,11 @@ public class AttendanceService {
 	}
 
 	private LocalTime allowedTime(SelfDismissal dismissal) {
-		if (dismissal == null) return null;
+		if (dismissal == null)
+			return null;
 		var rules = weeklyRuleRepository.findBySelfDismissal_Id(dismissal.getId());
-		if (rules.isEmpty()) return dismissal.getAllowedFromTime();
+		if (rules.isEmpty())
+			return dismissal.getAllowedFromTime();
 		var today = businessDate().getDayOfWeek();
 		return rules.stream().filter(rule -> rule.getDayOfWeek() == today)
 			.map(rule -> rule.getAllowedFromTime()).findFirst().orElse(null);

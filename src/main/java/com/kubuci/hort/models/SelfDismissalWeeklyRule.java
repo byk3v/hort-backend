@@ -19,25 +19,21 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "self_dismissal_weekly_rule", uniqueConstraints = @UniqueConstraint(
-	name = "uk_self_dismissal_weekday", columnNames = { "self_dismissal_id", "day_of_week" }))
+@Table(name = "self_dismissal_weekly_rule", uniqueConstraints = @UniqueConstraint(name = "uk_self_dismissal_weekday", columnNames = {
+	"self_dismissal_id", "day_of_week"}))
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
 public class SelfDismissalWeeklyRule extends BaseEntity {
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
-	@JoinColumn(name = "hort_id", nullable = false)
-	private Hort hort;
+	@JoinColumn(name = "hort_id", nullable = false) private Hort hort;
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
-	@JoinColumn(name = "self_dismissal_id", nullable = false)
-	private SelfDismissal selfDismissal;
+	@JoinColumn(name = "self_dismissal_id", nullable = false) private SelfDismissal selfDismissal;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "day_of_week", nullable = false, length = 9)
-	private DayOfWeek dayOfWeek;
+	@Column(name = "day_of_week", nullable = false, length = 9) private DayOfWeek dayOfWeek;
 
-	@Column(name = "allowed_from_time", nullable = false)
-	private LocalTime allowedFromTime;
+	@Column(name = "allowed_from_time", nullable = false) private LocalTime allowedFromTime;
 }

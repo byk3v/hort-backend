@@ -45,7 +45,7 @@ class CollectorAuthorizationV1ApiIntegrationTest extends PostgresIntegrationTest
 
 		mockMvc.perform(get("/api/v1/collectors").with(user("PARENT")))
 			.andExpect(status().isForbidden());
-}
+	}
 
 	@Test
 	void exposesUnifiedActiveAuthorizationsWithoutCrossTenantData() throws Exception {

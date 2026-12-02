@@ -13,8 +13,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.kubuci.hort.enums.PermissionStatus;
 import com.kubuci.hort.enums.CollectorType;
+import com.kubuci.hort.enums.PermissionStatus;
 import com.kubuci.hort.models.Collector;
 import com.kubuci.hort.models.Hort;
 import com.kubuci.hort.models.HortGroup;
@@ -122,7 +122,8 @@ public class StudentService {
 				}
 				collector = collectorRepository.findById(collectorId)
 					.orElseThrow(() -> new EntityNotFoundException("Collector not found: " + collectorId));
-			} else {
+			}
+			else {
 				collector = createCollector(hort, collectorRequest.newCollector());
 			}
 
@@ -187,9 +188,9 @@ public class StudentService {
 				}
 				Person person = student.getPerson();
 				HortGroup group = student.getGroup();
-					return new StudentV1Dto(student.getId(), person.getFirstName(), person.getLastName(),
-						person.getAddress(), person.getPhone(), new StudentGroupV1Dto(group.getId(), group.getName()),
-						collectors.getOrDefault(id, List.of()));
+				return new StudentV1Dto(student.getId(), person.getFirstName(), person.getLastName(),
+					person.getAddress(), person.getPhone(), new StudentGroupV1Dto(group.getId(), group.getName()),
+					collectors.getOrDefault(id, List.of()));
 			})
 			.toList();
 	}
