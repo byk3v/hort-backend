@@ -9,6 +9,15 @@ and the canonical HTTP contract.
 Read `../AGENTS.md` and the cross-repository roadmap before changing public API
 or security behavior.
 
+After every implementation increment, update the relevant backend progress
+document in the same change with the verified current state, files or behavior
+completed, checks run and results, remaining work or blockers, and the next
+specific step. For API-contract work, keep
+[`docs/openapi-phase-2.md`](docs/openapi-phase-2.md) current and update the
+workspace roadmap when phase status or cross-repository sequencing changes.
+Treat these documents as the session handoff source rather than relying on chat
+history. Keep dated snapshots accurate and separate completed facts from plans.
+
 ## Architecture direction
 
 - Prefer feature-oriented modules with `api`, `application`, `domain`, and

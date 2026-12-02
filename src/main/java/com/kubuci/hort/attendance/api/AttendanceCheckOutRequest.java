@@ -19,7 +19,8 @@ public record AttendanceCheckOutRequest(
 	@JsonIgnore
 	@AssertTrue(message = "checkout payload does not match method")
 	public boolean isMethodPayloadValid() {
-		if (method == null) return true;
+		if (method == null)
+			return true;
 		return method == CheckoutMethod.PICKUP
 			? collectorId != null && pickupRightId != null && selfDismissalId == null
 			: collectorId == null && pickupRightId == null && selfDismissalId != null;
