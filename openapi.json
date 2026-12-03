@@ -1,0 +1,2964 @@
+{
+  "components": {
+    "schemas": {
+      "AttendanceCheckOutDto": {
+        "properties": {
+          "attendanceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "collectorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "PICKUP",
+              "SELF_DISMISSAL"
+            ],
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pickupRightId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "recordedByUserId": {
+            "type": "string"
+          },
+          "selfDismissalId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "studentId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AttendanceCheckOutRequest": {
+        "properties": {
+          "attendanceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "collectorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "comment": {
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "PICKUP",
+              "SELF_DISMISSAL"
+            ],
+            "type": "string"
+          },
+          "pickupRightId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "selfDismissalId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attendanceId",
+          "method"
+        ],
+        "type": "object"
+      },
+      "AttendanceCollectorDto": {
+        "properties": {
+          "allowedFromTime": {
+            "format": "time-local",
+            "type": "string"
+          },
+          "collectorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "mainCollector": {
+            "type": "boolean"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "pickupRightId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AttendanceSessionDto": {
+        "properties": {
+          "attendanceDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "checkInComment": {
+            "type": "string"
+          },
+          "checkedInAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "checkedInByUserId": {
+            "type": "string"
+          },
+          "checkedOutAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PRESENT",
+              "CHECKED_OUT"
+            ],
+            "type": "string"
+          },
+          "student": {
+            "$ref": "#/components/schemas/AttendanceStudentDto"
+          }
+        },
+        "type": "object"
+      },
+      "AttendanceStudentDto": {
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "groupName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AuthorizationCollectorDto": {
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AuthorizationCollectorRequest": {
+        "properties": {
+          "existingCollectorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "newCollector": {
+            "$ref": "#/components/schemas/CollectorWriteRequest"
+          },
+          "source": {
+            "enum": [
+              "NEW",
+              "EXISTING"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "AuthorizationStudentDto": {
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "groupName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CheckInRequest": {
+        "properties": {
+          "comment": {
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          },
+          "studentId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "studentId"
+        ],
+        "type": "object"
+      },
+      "CollectorV1Dto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "collectorType": {
+            "enum": [
+              "COLLECTOR",
+              "STUDENT"
+            ],
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CollectorWriteRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 250,
+            "minLength": 0,
+            "type": "string"
+          },
+          "firstName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "lastName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "CurrentHortDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CurrentUserDto": {
+        "properties": {
+          "hort": {
+            "$ref": "#/components/schemas/CurrentHortDto"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GroupDto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GroupSaveRequest": {
+        "properties": {
+          "name": {
+            "maxLength": 160,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "GroupUpdateRequest": {
+        "properties": {
+          "name": {
+            "maxLength": 160,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "NewCollectorRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 250,
+            "minLength": 0,
+            "type": "string"
+          },
+          "firstName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "lastName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "NewStudentRequest": {
+        "properties": {
+          "address": {
+            "maxLength": 250,
+            "minLength": 0,
+            "type": "string"
+          },
+          "firstName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "lastName": {
+            "maxLength": 120,
+            "minLength": 0,
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object"
+      },
+      "PageResponseAttendanceStudentDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AttendanceStudentDto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseCollectorV1Dto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CollectorV1Dto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponsePresentStudentDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PresentStudentDto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseStudentAuthorizationDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StudentAuthorizationDto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseStudentV1Dto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StudentV1Dto"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PresentStudentDto": {
+        "properties": {
+          "allowedCollectors": {
+            "items": {
+              "$ref": "#/components/schemas/AttendanceCollectorDto"
+            },
+            "type": "array"
+          },
+          "allowedToLeaveFromTime": {
+            "format": "time-local",
+            "type": "string"
+          },
+          "attendanceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "canLeaveAloneNow": {
+            "type": "boolean"
+          },
+          "checkedInAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "selfDismissalId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "student": {
+            "$ref": "#/components/schemas/AttendanceStudentDto"
+          }
+        },
+        "type": "object"
+      },
+      "ProblemDetail": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "fieldErrors": {
+            "items": {
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "instance": {
+            "format": "uri",
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "traceId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "type": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "traceId",
+          "type"
+        ],
+        "type": "object"
+      },
+      "StudentAuthorizationCreateRequest": {
+        "properties": {
+          "allowedFromTime": {
+            "format": "time-local",
+            "type": "string"
+          },
+          "collector": {
+            "$ref": "#/components/schemas/AuthorizationCollectorRequest"
+          },
+          "duration": {
+            "enum": [
+              "PERMANENT",
+              "DAILY"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "PICKUP_RIGHT",
+              "SELF_DISMISSAL"
+            ],
+            "type": "string"
+          },
+          "studentId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "validUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "weeklyRules": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyAuthorizationRuleDto"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "duration",
+          "kind",
+          "studentId",
+          "validFrom"
+        ],
+        "type": "object"
+      },
+      "StudentAuthorizationDto": {
+        "properties": {
+          "allowedFromTime": {
+            "format": "time-local",
+            "type": "string"
+          },
+          "collector": {
+            "$ref": "#/components/schemas/AuthorizationCollectorDto"
+          },
+          "duration": {
+            "enum": [
+              "PERMANENT",
+              "DAILY"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "PICKUP_RIGHT",
+              "SELF_DISMISSAL"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "SCHEDULED",
+              "EXPIRED",
+              "REVOKED"
+            ],
+            "type": "string"
+          },
+          "student": {
+            "$ref": "#/components/schemas/AuthorizationStudentDto"
+          },
+          "validFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "validUntil": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "weeklyRules": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyAuthorizationRuleDto"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "StudentCollectorOnboardingRequest": {
+        "properties": {
+          "existingCollectorId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "mainCollector": {
+            "type": "boolean"
+          },
+          "newCollector": {
+            "$ref": "#/components/schemas/NewCollectorRequest"
+          },
+          "permissionType": {
+            "enum": [
+              "PERMANENT",
+              "DAILY"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "NEW",
+              "EXISTING"
+            ],
+            "type": "string"
+          },
+          "validFrom": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "validUntil": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "permissionType",
+          "source"
+        ],
+        "type": "object"
+      },
+      "StudentCollectorV1Dto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "collectorType": {
+            "enum": [
+              "COLLECTOR",
+              "STUDENT"
+            ],
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "mainCollector": {
+            "type": "boolean"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "pickupRightId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StudentGroupV1Dto": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StudentOnboardingV1Request": {
+        "properties": {
+          "collectors": {
+            "items": {
+              "$ref": "#/components/schemas/StudentCollectorOnboardingRequest"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "groupId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "student": {
+            "$ref": "#/components/schemas/NewStudentRequest"
+          }
+        },
+        "required": [
+          "collectors",
+          "groupId",
+          "student"
+        ],
+        "type": "object"
+      },
+      "StudentV1Dto": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "collectors": {
+            "items": {
+              "$ref": "#/components/schemas/StudentCollectorV1Dto"
+            },
+            "type": "array"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "group": {
+            "$ref": "#/components/schemas/StudentGroupV1Dto"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "WeeklyAuthorizationRuleDto": {
+        "properties": {
+          "allowedFromTime": {
+            "format": "time-local",
+            "type": "string"
+          },
+          "dayOfWeek": {
+            "enum": [
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY",
+              "SATURDAY",
+              "SUNDAY"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "allowedFromTime",
+          "dayOfWeek"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "HTTP API for HORT. The API version is represented by the /api/v1 route prefix.",
+    "title": "HORT API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/attendance/check-in-candidates": {
+      "get": {
+        "description": "Searches students eligible to check in for the current Hort day. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listCheckInCandidates",
+        "parameters": [
+          {
+            "description": "Optional name search, up to 100 characters.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based page index.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseAttendanceStudentDto"
+                }
+              }
+            },
+            "description": "The matching students and pagination details."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List check-in candidates",
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/v1/attendance/check-ins": {
+      "post": {
+        "description": "Starts the student's attendance session for the current Hort day. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "checkInStudent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceSessionDto"
+                }
+              }
+            },
+            "description": "The attendance session was created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Check in a student",
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/v1/attendance/check-outs": {
+      "post": {
+        "description": "Closes an attendance session using a valid pickup right or self-dismissal. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "checkOutStudent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceCheckOutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceCheckOutDto"
+                }
+              }
+            },
+            "description": "The checkout record was created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Check out a student",
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/v1/attendance/present-students": {
+      "get": {
+        "description": "Searches students with an open attendance session and their current pickup eligibility. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listPresentStudents",
+        "parameters": [
+          {
+            "description": "Optional name search, up to 100 characters.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based page index.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponsePresentStudentDto"
+                }
+              }
+            },
+            "description": "The matching present students and pagination details."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List present students",
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/v1/collectors": {
+      "get": {
+        "description": "Searches collectors in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listCollectors",
+        "parameters": [
+          {
+            "description": "Substring matched against collector first and last names.",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based page index.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseCollectorV1Dto"
+                }
+              }
+            },
+            "description": "The matching collectors and pagination details."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List collectors",
+        "tags": [
+          "Collectors"
+        ]
+      },
+      "post": {
+        "description": "Creates a collector in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "createCollector",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectorWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectorV1Dto"
+                }
+              }
+            },
+            "description": "The collector was created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Create a collector",
+        "tags": [
+          "Collectors"
+        ]
+      }
+    },
+    "/api/v1/collectors/{id}": {
+      "delete": {
+        "description": "Deletes a collector in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "deleteCollector",
+        "parameters": [
+          {
+            "description": "UUID of the collector.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The operation completed successfully with no response body."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Delete a collector",
+        "tags": [
+          "Collectors"
+        ]
+      },
+      "get": {
+        "description": "Returns one collector in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "getCollectorById",
+        "parameters": [
+          {
+            "description": "UUID of the collector.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectorV1Dto"
+                }
+              }
+            },
+            "description": "The requested collector."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Get a collector",
+        "tags": [
+          "Collectors"
+        ]
+      },
+      "put": {
+        "description": "Updates a collector in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "updateCollector",
+        "parameters": [
+          {
+            "description": "UUID of the collector.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectorWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectorV1Dto"
+                }
+              }
+            },
+            "description": "The updated collector."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Update a collector",
+        "tags": [
+          "Collectors"
+        ]
+      }
+    },
+    "/api/v1/groups": {
+      "get": {
+        "description": "Returns groups for the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listGroups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GroupDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The groups in the authenticated Hort."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List groups",
+        "tags": [
+          "Groups"
+        ]
+      },
+      "post": {
+        "description": "Creates a group in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "createGroup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupDto"
+                }
+              }
+            },
+            "description": "The group was created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Create a group",
+        "tags": [
+          "Groups"
+        ]
+      }
+    },
+    "/api/v1/groups/{id}": {
+      "delete": {
+        "description": "Deletes a group in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "deleteGroup",
+        "parameters": [
+          {
+            "description": "UUID of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The operation completed successfully with no response body."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Delete a group",
+        "tags": [
+          "Groups"
+        ]
+      },
+      "get": {
+        "description": "Returns one group in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "getGroupById",
+        "parameters": [
+          {
+            "description": "UUID of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupDto"
+                }
+              }
+            },
+            "description": "The requested group."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Get a group",
+        "tags": [
+          "Groups"
+        ]
+      },
+      "put": {
+        "description": "Replaces the name of a group in the authenticated Hort. Allowed role: HORT_ADMIN.",
+        "operationId": "updateGroup",
+        "parameters": [
+          {
+            "description": "UUID of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "The operation completed successfully with no response body."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Update a group",
+        "tags": [
+          "Groups"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "description": "Returns the authenticated username and server-resolved Hort identity.",
+        "operationId": "getCurrentUser",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentUserDto"
+                }
+              }
+            },
+            "description": "The current user and Hort context."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Get the current user",
+        "tags": [
+          "Identity"
+        ]
+      }
+    },
+    "/api/v1/student-authorizations": {
+      "get": {
+        "description": "Lists authorizations for the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listStudentAuthorizations",
+        "parameters": [
+          {
+            "description": "Derived authorization state to filter by, or ALL.",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "ACTIVE",
+              "pattern": "ACTIVE|SCHEDULED|EXPIRED|REVOKED|ALL",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Restrict results to one student.",
+            "in": "query",
+            "name": "studentId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based page index.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseStudentAuthorizationDto"
+                }
+              }
+            },
+            "description": "The matching authorizations and pagination details."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List student authorizations",
+        "tags": [
+          "Student authorizations"
+        ]
+      },
+      "post": {
+        "description": "Creates a pickup right or self-dismissal authorization in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "createStudentAuthorization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentAuthorizationCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAuthorizationDto"
+                }
+              }
+            },
+            "description": "The student authorization was created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Create a student authorization",
+        "tags": [
+          "Student authorizations"
+        ]
+      }
+    },
+    "/api/v1/student-authorizations/{kind}/{id}": {
+      "get": {
+        "description": "Returns one pickup right or self-dismissal authorization. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "getStudentAuthorization",
+        "parameters": [
+          {
+            "description": "Authorization type: PICKUP_RIGHT or SELF_DISMISSAL.",
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "PICKUP_RIGHT",
+                "SELF_DISMISSAL"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the authorization.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentAuthorizationDto"
+                }
+              }
+            },
+            "description": "The requested student authorization."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Get a student authorization",
+        "tags": [
+          "Student authorizations"
+        ]
+      }
+    },
+    "/api/v1/student-authorizations/{kind}/{id}/revoke": {
+      "put": {
+        "description": "Revokes a pickup right or self-dismissal authorization. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "revokeStudentAuthorization",
+        "parameters": [
+          {
+            "description": "Authorization type: PICKUP_RIGHT or SELF_DISMISSAL.",
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "PICKUP_RIGHT",
+                "SELF_DISMISSAL"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the authorization.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The operation completed successfully with no response body."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Revoke a student authorization",
+        "tags": [
+          "Student authorizations"
+        ]
+      }
+    },
+    "/api/v1/students": {
+      "get": {
+        "description": "Searches students in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "listStudents",
+        "parameters": [
+          {
+            "description": "Substring matched against student first and last names.",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Restrict results to students in this group.",
+            "in": "query",
+            "name": "groupId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Zero-based page index.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort field and direction: firstName or lastName, followed by asc or desc.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "lastName,asc",
+              "pattern": "(lastName|firstName),(asc|desc)",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseStudentV1Dto"
+                }
+              }
+            },
+            "description": "The matching students and pagination details."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "List students",
+        "tags": [
+          "Students"
+        ]
+      },
+      "post": {
+        "description": "Creates a student with a group and collector authorizations. Allowed role: HORT_ADMIN.",
+        "operationId": "onboardStudent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentOnboardingV1Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentV1Dto"
+                }
+              }
+            },
+            "description": "The student and onboarding relationships were created."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The operation conflicts with the current resource or business state."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Onboard a student",
+        "tags": [
+          "Students"
+        ]
+      }
+    },
+    "/api/v1/students/{id}": {
+      "get": {
+        "description": "Returns one student in the authenticated Hort. Allowed roles: HORT_ADMIN and ASSISTANT.",
+        "operationId": "getStudentById",
+        "parameters": [
+          {
+            "description": "UUID of the student.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentV1Dto"
+                }
+              }
+            },
+            "description": "The requested student."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The request body or one or more request values are invalid."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A valid bearer token is required."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "The authenticated user does not have permission for this operation."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "A referenced resource does not exist in the authenticated Hort."
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "An unexpected error occurred. The response omits sensitive details."
+          }
+        },
+        "summary": "Get a student",
+        "tags": [
+          "Students"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Generated server url",
+      "url": "http://localhost"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Authenticated user and current Hort context.",
+      "name": "Identity"
+    },
+    {
+      "description": "Collector records used for student pickup.",
+      "name": "Collectors"
+    },
+    {
+      "description": "Hort group management.",
+      "name": "Groups"
+    },
+    {
+      "description": "Student search, lookup and onboarding.",
+      "name": "Students"
+    },
+    {
+      "description": "Daily check-in and student checkout operations.",
+      "name": "Attendance"
+    },
+    {
+      "description": "Pickup rights and self-dismissal authorizations.",
+      "name": "Student authorizations"
+    }
+  ]
+}

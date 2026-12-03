@@ -1,6 +1,5 @@
 package com.kubuci.hort.services;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -10,14 +9,14 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.kubuci.hort.collectors.api.CollectorV1Dto;
+import com.kubuci.hort.collectors.api.CollectorWriteRequest;
 import com.kubuci.hort.enums.CollectorType;
 import com.kubuci.hort.models.Collector;
 import com.kubuci.hort.models.Person;
 import com.kubuci.hort.repositories.CollectorRepository;
 import com.kubuci.hort.repositories.PersonRepository;
 import com.kubuci.hort.security.TenantHortResolver;
-import com.kubuci.hort.collectors.api.CollectorV1Dto;
-import com.kubuci.hort.collectors.api.CollectorWriteRequest;
 import com.kubuci.hort.shared.api.PageResponse;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -34,7 +33,8 @@ public class CollectorService {
 	public PageResponse<CollectorV1Dto> listV1(String name, int page, int size) {
 		String nameFilter = name == null || name.isBlank() ? null : name.trim().toLowerCase(Locale.ROOT);
 		Specification<Collector> filter = (root, query, criteria) -> {
-			if (nameFilter == null) return criteria.conjunction();
+			if (nameFilter == null)
+				return criteria.conjunction();
 			var person = root.join("person");
 			String pattern = "%" + nameFilter + "%";
 			return criteria.or(criteria.like(criteria.lower(person.get("firstName")), pattern),

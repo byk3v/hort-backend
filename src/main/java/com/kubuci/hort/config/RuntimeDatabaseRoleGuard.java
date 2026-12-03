@@ -34,5 +34,6 @@ public class RuntimeDatabaseRoleGuard implements ApplicationRunner {
 		}
 	}
 
-	private record DatabaseRole(String name, boolean superuser, boolean bypassRls, boolean ownsHortTables) {}
+	private record DatabaseRole(String name, boolean superuser, boolean bypassRls, boolean ownsHortTables) {
+	}
 }

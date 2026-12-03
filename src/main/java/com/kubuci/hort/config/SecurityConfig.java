@@ -30,7 +30,13 @@ public class SecurityConfig {
 
 		http.csrf(csrf -> csrf.disable())
 			.authorizeHttpRequests(auth -> auth
-				// .requestMatchers("/public/**").permitAll()
+				.requestMatchers(
+					"/v3/api-docs",
+					"/v3/api-docs/**",
+					"/v3/api-docs.yaml",
+					"/swagger-ui.html",
+					"/swagger-ui/**")
+				.permitAll()
 				.anyRequest()
 				.authenticated())
 			.oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter))

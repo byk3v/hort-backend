@@ -61,8 +61,7 @@ class AttendanceV1ApiIntegrationTest extends PostgresIntegrationTest {
 					""".formatted(STUDENT)))
 				.andExpect(status().isConflict())
 				.andExpect(jsonPath("$.code").value("attendance_already_checked_in"));
-		}
-		finally {
+		} finally {
 			cleanup(attendanceId);
 		}
 	}
@@ -95,8 +94,7 @@ class AttendanceV1ApiIntegrationTest extends PostgresIntegrationTest {
 					{"studentId":"%s"}
 					""".formatted(STUDENT)))
 				.andExpect(status().isConflict());
-		}
-		finally {
+		} finally {
 			cleanup(attendanceId, checkOutId);
 		}
 	}
@@ -139,8 +137,7 @@ class AttendanceV1ApiIntegrationTest extends PostgresIntegrationTest {
 			mockMvc.perform(get("/api/v1/attendance/present-students").param("q", "Anna")
 				.with(user("ASSISTANT")))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.items", hasSize(1)));
-		}
-		finally {
+		} finally {
 			cleanup(attendanceId);
 			inTenant(() -> jdbcTemplate.update("delete from hort.pickup_right where id = ?", rightId));
 		}
@@ -161,7 +158,8 @@ class AttendanceV1ApiIntegrationTest extends PostgresIntegrationTest {
 		inTenant(() -> {
 			jdbcTemplate.update("delete from hort.attendance_session where id = ?", attendanceId);
 			for (UUID checkoutId : checkoutIds) {
-				if (checkoutId != null) jdbcTemplate.update("delete from hort.check_out where id = ?", checkoutId);
+				if (checkoutId != null)
+					jdbcTemplate.update("delete from hort.check_out where id = ?", checkoutId);
 			}
 		});
 	}

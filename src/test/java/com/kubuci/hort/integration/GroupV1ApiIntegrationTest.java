@@ -26,8 +26,7 @@ class GroupV1ApiIntegrationTest extends PostgresIntegrationTest {
 	private static final String HORT_2_GROUP = "22222222-bbbb-bbbb-bbbb-bbbbbbbbbbb1";
 	private static final String REFERENCED_HORT_1_GROUP = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2";
 
-	@Autowired
-	private MockMvc mockMvc;
+	@Autowired private MockMvc mockMvc;
 
 	@Test
 	void returnsProblemDetailWhenAuthenticationIsMissing() throws Exception {

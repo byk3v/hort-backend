@@ -6,7 +6,7 @@ This document records the active HTTP contract after the Phase 1 backend/web
 stabilization and legacy cleanup. It is the working inventory for closing Phase
 1 before introducing generated OpenAPI and TypeScript clients.
 
-## Current state (2026-09-24)
+## Current state (verified 2026-12-02)
 
 Backend and web are functional. Mobile remains an Expo template and does not
 consume the HORT API yet.
@@ -99,13 +99,20 @@ feature is already being changed.
 The cleanup removed a large unversioned HTTP surface and old transport DTOs, but
 it did not perform a broad package move. That remains future incremental work.
 
-## Remaining Phase 1 work
+## Phase 1 closeout
 
-1. Review this table against the current controllers and tests before starting
-   Phase 2.
-2. Add or adjust role-matrix tests for any operation not explicitly covered.
-3. Confirm whether any remaining shared service methods are only compatibility
-   helpers and remove them in feature-sized changes.
-4. Keep mobile out of compatibility decisions until it has real HORT API
-   integration.
-5. Start Phase 2 only after the endpoint/role inventory is accepted.
+- This inventory was reviewed against the current controllers and tests before
+  Phase 2 began.
+- `./mvnw verify` passed on 2026-12-02: 42 tests, 0 failures, 0 errors,
+  including operation authorization and tenant-isolation coverage.
+- Phase 1 is accepted as the baseline for reproducible OpenAPI work. Further
+  semantic or authorization gaps discovered while documenting the contract
+  must be recorded here and addressed before publishing the affected contract.
+- Mobile remains out of compatibility decisions until it has a real HORT API
+  integration.
+
+## Phase 2 handoff
+
+See [`OpenAPI Phase 2 status`](openapi-phase-2.md) for the active implementation
+state, verification log, remaining work, and next action. Update that document
+in the same change as each implementation increment.

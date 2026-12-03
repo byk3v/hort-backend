@@ -120,7 +120,8 @@ public class StudentAuthorizationService {
 		dismissal.setAllowedFromTime(request.allowedFromTime());
 		dismissal.setStatus(PermissionStatus.ACTIVE);
 		selfDismissalRepository.save(dismissal);
-		List<SelfDismissalWeeklyRule> rules = request.weeklyRules() == null ? List.of()
+		List<SelfDismissalWeeklyRule> rules = request.weeklyRules() == null
+			? List.of()
 			: request.weeklyRules().stream().map(rule -> {
 				SelfDismissalWeeklyRule entity = new SelfDismissalWeeklyRule();
 				entity.setHort(hort);
@@ -138,11 +139,13 @@ public class StudentAuthorizationService {
 	public void revoke(StudentAuthorizationKind kind, UUID id) {
 		if (kind == StudentAuthorizationKind.PICKUP_RIGHT) {
 			PickupRight right = pickupRightRepository.findById(id).orElseThrow(() -> notFound(kind, id));
-			if (right.getStatus() != PermissionStatus.REVOKED) right.setStatus(PermissionStatus.REVOKED);
+			if (right.getStatus() != PermissionStatus.REVOKED)
+				right.setStatus(PermissionStatus.REVOKED);
 			return;
 		}
 		SelfDismissal dismissal = selfDismissalRepository.findById(id).orElseThrow(() -> notFound(kind, id));
-		if (dismissal.getStatus() != PermissionStatus.REVOKED) dismissal.setStatus(PermissionStatus.REVOKED);
+		if (dismissal.getStatus() != PermissionStatus.REVOKED)
+			dismissal.setStatus(PermissionStatus.REVOKED);
 	}
 
 	private Collector resolveCollector(Hort hort, AuthorizationCollectorRequest request) {
@@ -167,7 +170,8 @@ public class StudentAuthorizationService {
 
 	private Map<UUID, List<WeeklyAuthorizationRuleDto>> weeklyRules(List<SelfDismissal> dismissals) {
 		List<UUID> ids = dismissals.stream().map(SelfDismissal::getId).toList();
-		if (ids.isEmpty()) return Map.of();
+		if (ids.isEmpty())
+			return Map.of();
 		return weeklyRuleRepository.findBySelfDismissal_IdIn(ids).stream()
 			.collect(Collectors.groupingBy(rule -> rule.getSelfDismissal().getId(),
 				Collectors.mapping(this::toRuleDto, Collectors.toList())));
@@ -177,7 +181,8 @@ public class StudentAuthorizationService {
 		Person person = right.getCollector().getPerson();
 		return new StudentAuthorizationDto(right.getId(), StudentAuthorizationKind.PICKUP_RIGHT,
 			student(right.getStudent()), new AuthorizationCollectorDto(right.getCollector().getId(),
-				person.getFirstName(), person.getLastName(), person.getPhone()), right.getType(),
+				person.getFirstName(), person.getLastName(), person.getPhone()),
+			right.getType(),
 			right.getValidFrom(), right.getValidUntil(), right.getAllowedFromTime(), List.of(),
 			status(right.getStatus(), right.getValidFrom(), right.getValidUntil(), now));
 	}
@@ -192,7 +197,8 @@ public class StudentAuthorizationService {
 
 	private com.kubuci.hort.enums.PermissionType inferDuration(SelfDismissal dismissal,
 		List<WeeklyAuthorizationRuleDto> rules) {
-		return rules.isEmpty() ? com.kubuci.hort.enums.PermissionType.DAILY
+		return rules.isEmpty()
+			? com.kubuci.hort.enums.PermissionType.DAILY
 			: com.kubuci.hort.enums.PermissionType.PERMANENT;
 	}
 
@@ -208,9 +214,12 @@ public class StudentAuthorizationService {
 
 	private StudentAuthorizationStatus status(PermissionStatus persisted, OffsetDateTime from,
 		OffsetDateTime until, OffsetDateTime now) {
-		if (persisted == PermissionStatus.REVOKED) return StudentAuthorizationStatus.REVOKED;
-		if (now.isBefore(from)) return StudentAuthorizationStatus.SCHEDULED;
-		if (until != null && now.isAfter(until)) return StudentAuthorizationStatus.EXPIRED;
+		if (persisted == PermissionStatus.REVOKED)
+			return StudentAuthorizationStatus.REVOKED;
+		if (now.isBefore(from))
+			return StudentAuthorizationStatus.SCHEDULED;
+		if (until != null && now.isAfter(until))
+			return StudentAuthorizationStatus.EXPIRED;
 		return StudentAuthorizationStatus.ACTIVE;
 	}
 

@@ -13,11 +13,11 @@ import com.kubuci.hort.models.CheckOut;
 public interface CheckOutRepository extends JpaRepository<CheckOut, UUID> {
 
 	@Query("""
-          select c from CheckOut c
-          where c.student.id = :studentId
-            and c.occurredAt >= :from and c.occurredAt < :to
-          order by c.occurredAt desc
-        """)
+		  select c from CheckOut c
+		  where c.student.id = :studentId
+		    and c.occurredAt >= :from and c.occurredAt < :to
+		  order by c.occurredAt desc
+		""")
 	List<CheckOut> findByStudentAndRange(@Param("studentId") UUID studentId, @Param("from") OffsetDateTime from,
 		@Param("to") OffsetDateTime to);
 

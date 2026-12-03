@@ -17,11 +17,10 @@ import lombok.Setter;
 @Getter
 @EqualsAndHashCode(callSuper = true)
 @Entity
-@Table(name = "tutor", uniqueConstraints = { @UniqueConstraint(name = "uk_tutor_person", columnNames = "person_id") })
+@Table(name = "tutor", uniqueConstraints = {@UniqueConstraint(name = "uk_tutor_person", columnNames = "person_id")})
 public class Tutor extends BaseEntity {
 
 	@OneToOne(optional = false, fetch = FetchType.LAZY)
-	@JoinColumn(name = "person_id", nullable = false, foreignKey = @ForeignKey(name = "fk_tutor_person"))
-	private Person person;
+	@JoinColumn(name = "person_id", nullable = false, foreignKey = @ForeignKey(name = "fk_tutor_person")) private Person person;
 
 }

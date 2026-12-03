@@ -15,9 +15,7 @@ import lombok.Setter;
 public class HortGroup extends BaseEntity {
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
-	@JoinColumn(name = "hort_id", nullable = false, foreignKey = @ForeignKey(name = "fk_hort_group_hort"))
-	private Hort hort;
+	@JoinColumn(name = "hort_id", nullable = false, foreignKey = @ForeignKey(name = "fk_hort_group_hort")) private Hort hort;
 
-	@Column(name = "name", nullable = false, length = 160)
-	private String name;
+	@Column(name = "name", nullable = false, length = 160) private String name;
 }
