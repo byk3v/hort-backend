@@ -1,6 +1,6 @@
 # OpenAPI Phase 2 Status
 
-## Current state (2026-12-02)
+## Current state (2026-12-03)
 
 Phase 2 is active. The Phase 1 endpoint and role inventory is accepted; its
 baseline and verification are recorded in
@@ -14,15 +14,21 @@ Swagger UI and the OpenAPI document are publicly readable through the
 tests. The `/api/v1` operations themselves remain bearer-authenticated and keep
 their operation-level role checks.
 
-The OpenAPI JSON is generated dynamically at `/v3/api-docs`; it is not yet
-committed as a deterministic `openapi.json`. All 22 operations now have
+The OpenAPI JSON is generated dynamically at `/v3/api-docs` and is saved in
+the repository as [`openapi.json`](../openapi.json). It contains 14 paths and
+all 22 operations. The document has a global bearer/JWT security requirement
+and shared Problem Details responses.
+All 22 operations have
 explicit, unique operation IDs, tags, summaries, role descriptions, and success
 responses with schemas and the actual `200`, `201`, or `204` status. Springdoc
 derives JSON request-body schemas and validation constraints from controller
 signatures and Bean Validation DTO annotations. A shared `ProblemDetail`
 schema and `application/problem+json` error responses are added for applicable
-input, authorization, not-found, conflict, and server errors. Drift checks and
-breaking-change checks remain unfinished.
+input, authorization, not-found, conflict, and server errors. A GitHub Actions
+workflow now regenerates the JSON from the Spring integration-test context and
+rejects drift. The equivalent local checks passed; its first hosted run is
+pending a push or pull request. OpenAPI-aware breaking-change checks remain
+unfinished.
 
 The coordinated branch is `feat/openapi-phase-2`, created from `main`. The
 workspace branch has the same name.
@@ -51,9 +57,9 @@ the configured repository-wide check is clean.
 2. [x] Document API metadata, bearer authentication, stable operation IDs,
    request and response schemas, validation, and Problem Details errors for
    every active `/api/v1` operation.
-3. [ ] Generate and commit a deterministic `openapi.json`; verify its security
+3. [x] Generate and save a deterministic `openapi.json`; verify its security
    behavior and completeness against the accepted inventory.
-4. Add a repeatable regeneration/drift check to backend verification or CI.
+4. [x] Add a repeatable regeneration/drift check to backend CI.
 5. Add an OpenAPI-aware breaking-change check against the agreed baseline.
 6. Run backend verification and report any cross-boundary implications before
    declaring Phase 2 complete.
@@ -79,6 +85,28 @@ the configured repository-wide check is clean.
 | 2026-12-02 | Initial Springdoc setup (superseded): metadata and bearer/JWT scheme configured; 44 tests passed while documentation endpoints still required authentication. The formatter profile had not yet been added. | Add stable operation IDs and describe schemas and Problem Details responses across `/api/v1`. |
 | 2026-12-02 | Added stable IDs and success response schemas for all 22 operations, shared Problem Details responses, and public docs access while API operations retain JWT security. `./mvnw verify`: 45 tests passed. | Generate and commit deterministic `openapi.json`; compare all paths, schemas, statuses, and errors with the accepted inventory. |
 | 2026-12-02 | Added `formatter/Hort-Formatter.xml`, formatted the backend, and updated the local developer guide. `./mvnw spotless:check` and `./mvnw verify` pass. | Continue with deterministic OpenAPI artifact generation. |
+| 2026-12-03 | Saved sorted `openapi.json` from the generated Spring document. Focused OpenAPI integration tests passed (3/3), and `./mvnw verify` passed (45/45); the artifact contains 14 paths, 22 unique operation IDs, global bearer security and Problem Details error schemas for all operations. | Automate artifact regeneration and fail verification when the saved contract drifts. |
+| 2026-12-03 | Added `.github/workflows/backend-ci.yml`, an integration-test exporter writing only under `target/`, and `scripts/check-openapi-drift.py`. Local `./mvnw --batch-mode verify` passed (46/46), `./mvnw --batch-mode spotless:check` passed, and the drift script reports the contract is up to date. GitHub-hosted execution awaits a push or pull request. | Select an OpenAPI-aware compatibility checker and define its comparison baseline. |
+
+To regenerate and check locally, run from the backend repository root. The
+integration test starts the same Testcontainers PostgreSQL fixture used by the
+other backend integration tests and writes the generated document under
+`target/`:
+
+```bash
+./mvnw --batch-mode verify
+python3 scripts/check-openapi-drift.py
+./mvnw --batch-mode spotless:check
+```
+
+The workflow runs on pushes to `main`, pull requests targeting `main`, and
+manual dispatch. It needs no credentials or deployment secrets. It only runs
+on GitHub-hosted runners and does not SSH to, deploy to, or change the Hetzner
+server. `git pull` on Hetzner only receives the source changes. The exporter is
+test code and writes under ignored `target/`; it does not change the runtime
+JAR. Running the Maven verification suite on Hetzner would require Docker for
+the repository's existing Testcontainers tests; a plain `git pull` does not
+run them.
 
 Update this status, the change log, and the workspace roadmap in the same
 implementation change after each increment. Always leave the exact next action
