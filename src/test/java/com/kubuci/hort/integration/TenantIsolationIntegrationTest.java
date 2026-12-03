@@ -30,14 +30,11 @@ class TenantIsolationIntegrationTest extends PostgresIntegrationTest {
 	private static final UUID HORT_2_STUDENT = UUID.fromString("22222222-cccc-cccc-cccc-ccccccccccc1");
 	private static final UUID HORT_2_COLLECTOR = UUID.fromString("22222222-dddd-dddd-dddd-ddddddddddd1");
 
-	@Autowired
-	private GroupService groupService;
+	@Autowired private GroupService groupService;
 
-	@Autowired
-	private JdbcTemplate jdbcTemplate;
+	@Autowired private JdbcTemplate jdbcTemplate;
 
-	@Autowired
-	private TransactionTemplate transactionTemplate;
+	@Autowired private TransactionTemplate transactionTemplate;
 
 	@Test
 	void reusesOneConnectionWithoutLeakingThePreviousTenant() {

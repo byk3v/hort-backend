@@ -12,8 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 class CurrentUserV1ApiIntegrationTest extends PostgresIntegrationTest {
 
-	@Autowired
-	private MockMvc mockMvc;
+	@Autowired private MockMvc mockMvc;
 
 	@Test
 	void resolvesUsernameAndHortFromTheAuthenticatedTenant() throws Exception {

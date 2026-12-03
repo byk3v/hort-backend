@@ -28,7 +28,10 @@ input, authorization, not-found, conflict, and server errors. A GitHub Actions
 workflow now regenerates the JSON from the Spring integration-test context and
 rejects drift. The first hosted run exposed a Docker API mismatch: the GitHub
 runner requires API 1.40 or newer while docker-java tried 1.32. The workflow now
-pins the test client to API 1.40; its rerun is pending. OpenAPI-aware
+pins the test client to API 1.40. The next hosted run passed all 46 tests but
+found three existing Spotless violations in integration tests; those fields
+are now formatted. A clean local verification, uncached Spotless check, and
+OpenAPI drift check all pass. The next hosted run is pending. OpenAPI-aware
 breaking-change checks remain unfinished.
 
 The coordinated branch is `feat/openapi-phase-2`, created from `main`. The
@@ -90,6 +93,7 @@ the configured repository-wide check is clean.
 | 2026-12-03 | Added `.github/workflows/backend-ci.yml`, an integration-test exporter writing only under `target/`, and `scripts/check-openapi-drift.py`. Local `./mvnw --batch-mode verify` passed (46/46), `./mvnw --batch-mode spotless:check` passed, and the drift script reports the contract is up to date. GitHub-hosted execution awaits a push or pull request. | Select an OpenAPI-aware compatibility checker and define its comparison baseline. |
 | 2026-12-03 | The first GitHub Actions run failed because the runner requires Docker API 1.40 while docker-java tried API 1.32. Set `-Dapi.version=1.40` for CI Maven tests, matching docker-java's supported API-version configuration. | Push this fix and confirm the hosted workflow passes. |
 | 2026-12-03 | Re-ran the full suite with `./mvnw --batch-mode -Dapi.version=1.40 verify`: 46/46 tests passed. Spotless, YAML parsing, and OpenAPI drift checks passed too. The fix is ready to push; GitHub's rerun is still pending. | Confirm the hosted CI run passes, then begin the OpenAPI breaking-change check. |
+| 2026-12-03 | The hosted rerun passed all 46 tests but Spotless found three formatting violations in existing integration tests. Formatted only those fields; `./mvnw --batch-mode -Dapi.version=1.40 clean verify` passed (46/46), a fresh uncached `spotless:check` passed for all 100 Java files, and the OpenAPI drift check passed. | Push the formatter cleanup and confirm the next hosted run is green. |
 
 To regenerate and check locally, run from the backend repository root. The
 integration test starts the same Testcontainers PostgreSQL fixture used by the
