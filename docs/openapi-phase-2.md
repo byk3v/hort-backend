@@ -26,9 +26,10 @@ signatures and Bean Validation DTO annotations. A shared `ProblemDetail`
 schema and `application/problem+json` error responses are added for applicable
 input, authorization, not-found, conflict, and server errors. A GitHub Actions
 workflow now regenerates the JSON from the Spring integration-test context and
-rejects drift. The equivalent local checks passed; its first hosted run is
-pending a push or pull request. OpenAPI-aware breaking-change checks remain
-unfinished.
+rejects drift. The first hosted run exposed a Docker API mismatch: the GitHub
+runner requires API 1.40 or newer while docker-java tried 1.32. The workflow now
+pins the test client to API 1.40; its rerun is pending. OpenAPI-aware
+breaking-change checks remain unfinished.
 
 The coordinated branch is `feat/openapi-phase-2`, created from `main`. The
 workspace branch has the same name.
@@ -87,6 +88,8 @@ the configured repository-wide check is clean.
 | 2026-12-02 | Added `formatter/Hort-Formatter.xml`, formatted the backend, and updated the local developer guide. `./mvnw spotless:check` and `./mvnw verify` pass. | Continue with deterministic OpenAPI artifact generation. |
 | 2026-12-03 | Saved sorted `openapi.json` from the generated Spring document. Focused OpenAPI integration tests passed (3/3), and `./mvnw verify` passed (45/45); the artifact contains 14 paths, 22 unique operation IDs, global bearer security and Problem Details error schemas for all operations. | Automate artifact regeneration and fail verification when the saved contract drifts. |
 | 2026-12-03 | Added `.github/workflows/backend-ci.yml`, an integration-test exporter writing only under `target/`, and `scripts/check-openapi-drift.py`. Local `./mvnw --batch-mode verify` passed (46/46), `./mvnw --batch-mode spotless:check` passed, and the drift script reports the contract is up to date. GitHub-hosted execution awaits a push or pull request. | Select an OpenAPI-aware compatibility checker and define its comparison baseline. |
+| 2026-12-03 | The first GitHub Actions run failed because the runner requires Docker API 1.40 while docker-java tried API 1.32. Set `-Dapi.version=1.40` for CI Maven tests, matching docker-java's supported API-version configuration. | Push this fix and confirm the hosted workflow passes. |
+| 2026-12-03 | Re-ran the full suite with `./mvnw --batch-mode -Dapi.version=1.40 verify`: 46/46 tests passed. Spotless, YAML parsing, and OpenAPI drift checks passed too. The fix is ready to push; GitHub's rerun is still pending. | Confirm the hosted CI run passes, then begin the OpenAPI breaking-change check. |
 
 To regenerate and check locally, run from the backend repository root. The
 integration test starts the same Testcontainers PostgreSQL fixture used by the

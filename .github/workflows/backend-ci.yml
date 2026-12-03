@@ -26,7 +26,8 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Run backend verification and export OpenAPI
-        run: ./mvnw --batch-mode verify
+        # GitHub's Docker daemon requires API 1.40 or newer; docker-java otherwise tries 1.32.
+        run: ./mvnw --batch-mode -Dapi.version=1.40 verify
       - name: Check Spotless formatting
         run: ./mvnw --batch-mode spotless:check
       - name: Reject OpenAPI contract drift
